@@ -17,6 +17,12 @@ _pipeline_backup_*/
 # The OSF archive is a compressed duplicate of data_raw/ and exceeds GitHub's 100 MB file limit.
 03_Other/Project_Inputs/yjgdv-osfstorage-archive.zip
 
+# TimeGAN generation output: 5.25 GB of synthetic arrays, imported from the
+# Notebook 02 archive. Kept locally; regenerate it with the generation notebook.
+02_Experiments/Next_Phase_TimeGAN_Augmentation/data_synthetic/
+02_TimeGAN_Generation*.zip
+02_Experiments/Next_Phase_TimeGAN_Augmentation/results/*.log
+
 # Third-party papers and figures are not redistributed in this public repository.
 03_Other/Literature_And_Previous_Stage/Bibliographie_PDF/
 03_Other/Literature_And_Previous_Stage/_imgs/

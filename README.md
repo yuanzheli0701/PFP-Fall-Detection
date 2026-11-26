@@ -3,7 +3,8 @@
 Four-modality fall detection (accelerometer, radar, LiDAR and thermal infrared) on the
 QUIDA dataset, with leave-one-subject-out (LOSO) evaluation.
 
-**Status:** data cleaning complete; independent QA passed; preliminary baselines complete.
+**Status:** data cleaning complete; independent QA passed; preliminary baselines complete;
+TimeGAN synthetic data imported and validated (downstream augmentation test pending its real arrays).
 
 ## Folder map
 
@@ -11,6 +12,7 @@ QUIDA dataset, with leave-one-subject-out (LOSO) evaluation.
 |---|---|
 | `01_Reports_and_Presentation/` | Current report, English slide deck, speech script and previous versions |
 | `02_Experiments/Current_Phase_Data_Cleaning_and_Baselines/` | Current experiment: code, raw data, processed arrays, results and figures |
+| `02_Experiments/Next_Phase_TimeGAN_Augmentation/` | Imported TimeGAN generation output (10 LOSO folds × 2 classes), its QA and the next experiment |
 | `03_Other/` | Project inputs, literature, previous-stage material, legacy scripts and build archives |
 
 ## Current status
@@ -27,6 +29,15 @@ QUIDA dataset, with leave-one-subject-out (LOSO) evaluation.
   **1D-CNN F1 0.952** and **radar LSTM F1 0.946**.
 - A post-move verification rerun on 2026-11-05 produced slightly different preliminary
   scores because the CPU training is not bitwise deterministic. See the experiment README.
+
+- **2026-11-25 TimeGAN import:** the Notebook 02 `02_TimeGAN_Generation` archive was imported into
+  `02_Experiments/Next_Phase_TimeGAN_Augmentation/data_synthetic/` (5.25 GB, 20 verified
+  generators, **45,630 synthetic windows** of 32 frames × 1137 features, multiplier 5, signed-log +
+  32-component PCA basis). Independent QA: see that folder's
+  `results/timegan_validation_report.md`. The augmented-comparison harness
+  (`code/train_augmented_classifier.py`) is written and smoke-tested, but the real arrays it needs
+  (`All_ADLs` 1014 × 32 × 1137, `Falls_Only` 99 × 32 × 1137) were not part of the archive, and
+  rebuilding them from the QUIDA CSVs still needs the Notebook 01 feature extractor.
 
 ## Main deliverables
 

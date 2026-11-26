@@ -16,6 +16,19 @@ The OSF archive `03_Other/Project_Inputs/yjgdv-osfstorage-archive.zip` is not
 committed: it is the compressed duplicate of `data_raw/` and its single file is
 larger than GitHub's 100 MB limit.
 
+## TimeGAN synthetic data (Notebook 02 import)
+
+- Location: `02_Experiments/Next_Phase_TimeGAN_Augmentation/data_synthetic/`
+- Source: `02_TimeGAN_Generation (1).zip` (5.36 GB), produced by the project's
+  `02_timegan_generation.ipynb` on 2026-11-22 with a reference TimeGAN (TensorFlow 2.19 / Keras 3.10).
+- Contents: 10 LOSO folds × {FALL, NON_FALL} = 20 verified generators, 45,630 synthetic samples of
+  32 frames × 1137 features, each sample being an inverse transform of a 32-component PCA code of
+  the generator's real training data.
+- The generated arrays are **not redistributed** in git: they are 5.25 GB and are listed in
+  `.gitignore`. Re-generate them with the Notebook 02 pipeline, or copy the folder wholesale.
+- The real arrays the generators were fitted on (`All_ADLs`, `Falls_Only`, Notebook 01 output) are
+  **not** part of this archive; see the phase README for the exact shapes and side files needed.
+
 ## Third-party literature
 
 PDFs under `03_Other/Literature_And_Previous_Stage/Bibliographie_PDF/` are
